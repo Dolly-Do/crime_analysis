@@ -87,7 +87,7 @@ def _find_data_file() -> Path | None:
     ]
 
     for candidate in possible_paths:
-        if candidate.exists():
+        if candidate.is_file():
             return candidate
 
     return None
