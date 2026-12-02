@@ -76,11 +76,20 @@ DEFAULT_TABLE_COLS = [
 # 2. DATA LAYER
 # ----------------------------------------------------------------------------
 def _find_data_file() -> Path | None:
-    """Look for crime.csv next to app.py first, then in the working directory."""
     here = Path(__file__).resolve().parent
-    for candidate in (here / DATA_FILENAME, Path.cwd() / DATA_FILENAME):
+
+    possible_paths = [
+        here / "data" / DATA_FILENAME,
+        here / DATA_FILENAME,
+        here.parent / "data" / DATA_FILENAME,
+        Path.cwd() / "data" / DATA_FILENAME,
+        Path.cwd() / DATA_FILENAME,
+    ]
+
+    for candidate in possible_paths:
         if candidate.exists():
             return candidate
+
     return None
 
 
